@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>unicode</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f4f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+  }
+  .container {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    max-width: 600px;
+    width: 100%;
+  }
+  h1 {
+    text-align: center;
+    color: #333;
+  }
+  input, select, button {
+    width: 100%;
+    padding: 12px 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  button {
+    background: #4CAF50;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  button:hover {
+    background: #45a049;
+  }
+  .output {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    font-size: 18px;
+    word-wrap: break-word;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  .output:hover {
+    background: #e0e0e0;
+  }
+  label {
+    font-weight: bold;
+    color: #555;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Ultimate Fancy Text Generator</h1>
+  
+  <label for="textInput">Enter your text:</label>
+  <input type="text" id="textInput" placeholder="Type here..." />
+
+  <label for="styleSelect">Choose a style:</label>
+  <select id="styleSelect">
+    <option value="normal">Normal</option>
+    <option value="fullwidth">Fullwidth</option>
+    <option value="bold">Bold</option>
+    <option value="italic">Italic</option>
+    <option value="bolditalic">Bold Italic</option>
+    <option value="script">Script</option>
+    <option value="boldscript">Bold Script</option>
+    <option value="fraktur">Fraktur</option>
+    <option value="boldfraktur">Bold Fraktur</option>
+    <option value="doublestruck">Double-struck</option>
+    <option value="sans">Sans-serif</option>
+    <option value="sansbold">Sans-serif Bold</option>
+    <option value="sansitalic">Sans-serif Italic</option>
+    <option value="sansbolditalic">Sans-serif Bold Italic</option>
+    <option value="monospace">Monospace</option>
+    <option value="circled">Circled</option>
+    <option value="squared">Squared</option>
+  </select>
+
+  <button onclick="generateText()">Generate</button>
+
+  <div id="output" class="output" onclick="copyOutput()">Click to copy</div>
+</div>
+
+<script>
+function generateText() {
+  const text = document.getElementById('textInput').value;
+  const style = document.getElementById('styleSelect').value;
+  let result = text;
+
+  const mapFullwidth = c => c === ' ' ? '　' : String.fromCharCode(c.charCodeAt(0) + 0xFF00 - 0x20);
+  const mapBold = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D41A);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D400);
+    return c;
+  };
+  const mapItalic = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D44E);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D434);
+    return c;
+  };
+  const mapBoldItalic = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D482);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D468);
+    return c;
+  };
+  const mapScript = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D4B6);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D49C);
+    return c;
+  };
+  const mapBoldScript = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D4EA);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D4D0);
+    return c;
+  };
+  const mapFraktur = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D51E);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D504);
+    return c;
+  };
+  const mapBoldFraktur = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D56E);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D586);
+    return c;
+  };
+  const mapDoubleStruck = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D552);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D538);
+    return c;
+  };
+  const mapSans = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D5BA);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D5A0);
+    return c;
+  };
+  const mapSansBold = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D5EE);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D5D4);
+    return c;
+  };
+  const mapSansItalic = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D622);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D608);
+    return c;
+  };
+  const mapSansBoldItalic = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D656);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D63C);
+    return c;
+  };
+  const mapMonospace = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1D68A);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1D670);
+    return c;
+  };
+  const mapCircled = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x24D0);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x24B6);
+    return c;
+  };
+  const mapSquared = c => {
+    if(c >= 'a' && c <= 'z') return String.fromCharCode(c.charCodeAt(0) - 97 + 0x1F130);
+    if(c >= 'A' && c <= 'Z') return String.fromCharCode(c.charCodeAt(0) - 65 + 0x1F130);
+    return c;
+  };
+
+  switch(style) {
+    case 'fullwidth': result = [...text].map(mapFullwidth).join(''); break;
+    case 'bold': result = [...text].map(mapBold).join(''); break;
+    case 'italic': result = [...text].map(mapItalic).join(''); break;
+    case 'bolditalic': result = [...text].map(mapBoldItalic).join(''); break;
+    case 'script': result = [...text].map(mapScript).join(''); break;
+    case 'boldscript': result = [...text].map(mapBoldScript).join(''); break;
+    case 'fraktur': result = [...text].map(mapFraktur).join(''); break;
+    case 'boldfraktur': result = [...text].map(mapBoldFraktur).join(''); break;
+    case 'doublestruck': result = [...text].map(mapDoubleStruck).join(''); break;
+    case 'sans': result = [...text].map(mapSans).join(''); break;
+    case 'sansbold': result = [...text].map(mapSansBold).join(''); break;
+    case 'sansitalic': result = [...text].map(mapSansItalic).join(''); break;
+    case 'sansbolditalic': result = [...text].map(mapSansBoldItalic).join(''); break;
+    case 'monospace': result = [...text].map(mapMonospace).join(''); break;
+    case 'circled': result = [...text].map(mapCircled).join(''); break;
+    case 'squared': result = [...text].map(mapSquared).join(''); break;
+  }
+
+  document.getElementById('output').textContent = result;
+}
+
+function copyOutput() {
+  const text = document.getElementById('output').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Copied to clipboard!');
+  });
+}
+</script>
+
+</body>
+</html>
